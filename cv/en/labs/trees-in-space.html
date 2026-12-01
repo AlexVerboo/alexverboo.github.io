@@ -315,9 +315,12 @@ flowchart TB
           <ol class="pasos">
             <li><strong>Assessment <span class="modo">delivered</span></strong> Map of the current data flow and a list of weak points ranked by risk. Key findings: the Halo token expired without being renewed, the daily job started 8 to 12 hours late, and the webhook processed every message before responding.</li>
             <li><strong>Stability <span class="modo">delivered</span></strong> A single runtime (Python 3.11), immediate webhook response with background processing, health endpoint with an external monitor, retries with backoff, Discord alerts and 37 tests in CI. The Halo token now renews itself on every run, and the bot starts the daily job on time (GitHub's cron is the backup).</li>
-            <li><strong>Database <span class="modo">planned</span></strong> PostgreSQL schema with versioned migrations, idempotent match ingestion and a one-time migration from Google Sheets.</li>
-            <li><strong>Awards and player page <span class="modo">planned</span></strong> Nightly MVP, most improved and best duo; a page with a 30-day trend, player synergy and strong and weak maps.</li>
-            <li><strong>AI coach <span class="modo">planned</span></strong> <code>coach!</code> command with daily cache, cooldown and a non-AI fallback if the API is down.</li>
+            <li><strong>Database <span class="modo">delivered</span></strong> PostgreSQL on Neon with versioned, safely re-runnable migrations. Ingestion only asks Halo for the matches that are missing; the initial load imported all 22 members from Google Sheets and 2,015 matches from the last 90 days with zero errors. The <code>ggs</code> command now reads from the database (falling back to the API if it fails), and CI runs the tests against a throwaway Postgres.</li>
+            <li><strong>Awards and player page <span class="modo">delivered</span></strong> After the nightly ingestion the bot posts the MVP, most improved and best duo, once per night and recognition only. Every member has a page with a 30-day trend against the group average, a daily chart, best duos, strong maps and modes and recent matches; there is also a members directory with Xbox pictures, roles and search.</li>
+            <li><strong>Game night calendar <span class="modo">delivered</span></strong> A record of every game night with attendance and its saved summary; a monthly calendar shaded by activity and a page per night. If nobody typed <code>ggs</code>, the bot posts the summary at 6 am. One shared definition of a “night” (4 pm to 10 am, Mexico City time) for awards, summaries and pages; 109 tests in CI.</li>
+            <li><strong>Most Wanted <span class="modo">in development</span></strong> The group’s most frequent opponents with our record against them, a bounty and “wanted” posters, plus a blacklist of nemeses the group declares in the sheet. The data is already in production: a year of matches with 14,657 opponents recorded.</li>
+            <li><strong>Full Halo Infinite history <span class="modo">planned</span></strong> Fill the database with every member’s matches since November 2021, in short scheduled batches so the API is not overloaded. A pilot already confirmed the API returns the full history.</li>
+            <li><strong>AI coach <span class="modo">on hold</span></strong> <code>coach!</code> command with daily cache, cooldown and a non-AI fallback if the API is down. Paused to prioritize features the group uses every night.</li>
           </ol>
         </section>
 
@@ -364,6 +367,8 @@ flowchart TB
           <li>v1.0.0 release: <a href="https://github.com/AlexVerboo/treebot/releases/tag/v1.0.0" target="_blank" rel="noopener">github.com/AlexVerboo/treebot/releases/tag/v1.0.0</a></li>
           <li>Live demo (records): <a href="https://treebot-vunp.onrender.com" target="_blank" rel="noopener">treebot-vunp.onrender.com</a></li>
           <li>Roles page: <a href="https://treebot-vunp.onrender.com/roles" target="_blank" rel="noopener">treebot-vunp.onrender.com/roles</a></li>
+          <li>Members (v2.0): <a href="https://treesinspace.net/members" target="_blank" rel="noopener">treesinspace.net/members</a></li>
+          <li>Game night calendar (v2.0): <a href="https://treesinspace.net/calendar" target="_blank" rel="noopener">treesinspace.net/calendar</a></li>
         </ul>
       </section>
 
